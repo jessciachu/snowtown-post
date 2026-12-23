@@ -14,6 +14,19 @@ const button = (id, label, cls='') => '<button type="button" class="'+cls+'" dat
 const main = (id,label) => button(id,label,'tp-main');
 const pop = (id,label) => button(id,label,'tp-quiet');
 const trailCount = mask => [1,2,4].filter(bit=>mask&bit).length;
+// Static links use small thumbnails. Account-backed cards may carry a larger,
+// server-validated JPEG and must still check their version before printing.
+function embeddedRaster(src, maxLength=12000) {
+  if(typeof src!=='string' || src.length>maxLength)return false;
+  const match=/^data:image\/(webp|jpeg|png);base64,([A-Za-z0-9+/]+={0,2})$/.exec(src);
+  if(!match)return false;
+  try{
+    const bytes=atob(match[2]);
+    if(match[1]==='webp')return bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP';
+    if(match[1]==='jpeg')return bytes.startsWith('\xff\xd8\xff');
+    return bytes.startsWith('\x89PNG\r\n\x1a\n');
+  }catch{return false}
+}
 const umbrella = `<svg viewBox="0 0 150 132" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
   <defs>
     <linearGradient id="tp-canopy" x1=".35" y1="0" x2=".57" y2="1">
@@ -58,6 +71,7 @@ function mount(root, card, opt = {}) {
   const controller = new AbortController(), signal = controller.signal;
   const preview = !!opt.preview;
   const offline = !!opt.isOffline;
+  const embeddedPrint = offline && !preview && opt.allowEmbeddedPhoto===true;
   const route = games.includes(card.game)?card.game:'bread';
   const needed = route==='classic'?actions:[route];
   const first = route==='classic'?'bread':route;
@@ -488,6 +502,9 @@ function mount(root, card, opt = {}) {
   live.set(root,api);
   const photos = (Array.isArray(card.photos)?card.photos:[]).filter(p=>{
     if(!p || typeof p.src!=='string' || !['clue','cover','letter'].includes(p.role))return false;
+    if(embeddedPrint)return embeddedRaster(p.src);
+    if(!offline && !preview && opt.allowCheckedInlinePhoto===true && typeof opt.checkPhoto==='function')
+      return p.src.startsWith('data:image/jpeg;base64,') && embeddedRaster(p.src,890000);
     if(/^data:image\/(?:png|webp|jpeg|jpg);base64,/i.test(p.src))return preview||offline;
     if(preview && p.src.startsWith('blob:'))return true;
     if(offline)return false;
@@ -752,17 +769,19 @@ function mount(root, card, opt = {}) {
     }else if(firstVisit)music.play('chime');
   }
   function showDialog(title,html){
-    dialogFocus=document.activeElement;
+    printId++;printing=null;dialogFocus=document.activeElement;
     dialog.innerHTML='<header><strong>'+title+'</strong>'+button('close','关闭')+'</header>'+html;
     dialog.setAttribute('aria-label',title);
     dialog.showModal();dialog.scrollTop=0;
   }
   dialog.onclose=()=>{
+    // A queued close event may belong to a previous use of this dialog.
+    if(dialog.open)return;
     printId++;printing=null;dialog.replaceChildren();
     if(dialogFocus?.isConnected)dialogFocus.focus({preventScroll:true});
   };
   function showPrint(){
-    const canPick=photos.length && !offline && typeof opt.checkPhoto==='function';
+    const canPick=photos.length && !preview && (embeddedPrint || !offline && typeof opt.checkPhoto==='function');
     showDialog('纪念图预览','<img class="tp-print" alt="小镇纪念图预览" hidden>'+
       (canPick?'<label><input type="checkbox" data-add> 附上照片</label><select aria-label="选择要附上的照片" hidden>'+photos.map((p,i)=>'<option value="'+i+'">照片 '+(i+1)+'</option>').join('')+'</select><p>分享后，已保存的照片无法收回。</p>':
        photos.length?'<p>离线或预演时，只保存纯雪镇图。</p>':'')+
@@ -780,7 +799,7 @@ function mount(root, card, opt = {}) {
     printing=null;img.hidden=true;img.removeAttribute('src');
     const download=$('[data-act=download]');download.disabled=true;msg.textContent='正在冲印…';
     try{
-      if(p && (!navigator.onLine || !await opt.checkPhoto(p)))throw Error('photo');
+      if(p && (embeddedPrint ? !embeddedRaster(p.src) : !navigator.onLine || !await opt.checkPhoto(p)))throw Error('photo');
       if(id!==printId)return;
       const [town,portrait]=await Promise.all([makeImage(art.tree),p?makeImage(p.src):null]);
       if(id!==printId)return;
@@ -812,7 +831,7 @@ function mount(root, card, opt = {}) {
       if(p){
         check.checked=false;$('dialog select').hidden=true;
         await compose();
-        if(!signal.aborted&&dialog.open)msg.textContent='照片暂时无法复核，已切换为纯雪镇图。';
+        if(!signal.aborted&&dialog.open)msg.textContent=embeddedPrint?'小图没能打开，已切换为纯雪镇图。':'照片暂时无法复核，已切换为纯雪镇图。';
       }else msg.textContent='冲印没成功，试试重新生成。';
     }
   }
@@ -821,7 +840,7 @@ function mount(root, card, opt = {}) {
     const {p,id}=printing;
     if(p){
       let allowed=false;
-      try{allowed=navigator.onLine&&await opt.checkPhoto(p)}catch{}
+      try{allowed=embeddedPrint?embeddedRaster(p.src):navigator.onLine&&await opt.checkPhoto(p)}catch{}
       if(id!==printId)return;
       if(!allowed){clearPrivatePrint();return}
     }
@@ -835,7 +854,7 @@ function mount(root, card, opt = {}) {
     $('[data-add]').checked=false;$('dialog select').hidden=true;
     compose().then(()=>{if($('.tp-printmsg'))$('.tp-printmsg').textContent='暂时无法核对照片，只保存纯雪镇图。'});
   }
-  listen(window,'offline',clearPrivatePrint);
+  if(!embeddedPrint)listen(window,'offline',clearPrivatePrint);
   async function share(){
     try{await navigator.clipboard.writeText(opt.shareUrl);say('收件链接已复制')}catch{
       if(signal.aborted)return;

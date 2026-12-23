@@ -270,3 +270,21 @@ body:has(#sheet[open]){overflow:hidden}
 .packet>*+*{margin-top:10px}
 #body label .minor{margin-top:6px}
 #sheet #body .compactPhoto{max-height:clamp(88px,20dvh,165px)}
+#sheet #body .compactPhoto{height:clamp(76px,15dvh,142px)}
+#body .linkInfo{padding-block:8px}
+#body textarea[readonly]{min-height:44px;resize:none;white-space:pre}
+#body .linkActions{margin-bottom:4px}
+@media(max-height:700px){
+  #body>*+*,#body .packet>*+*{margin-top:8px}
+  #body .linkInfo{font-size:13px;padding:7px 9px}
+  #sheet{padding-block:10px 14px}
+  #body{margin-top:8px}
+}
+@media(max-height:700px) and (max-width:540px){
+  #letter{height:97px;min-height:94px}
+  .picture{padding-block:11px}
+  .paper{padding-block:11px 15px}
+  .steps{margin-bottom:9px;padding-bottom:6px}
+  .pad{margin-top:8px}
+  .footnote{margin-top:12px}
+}

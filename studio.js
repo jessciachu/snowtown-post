@@ -410,13 +410,13 @@ function review() {
   list.replaceChildren(
     item(data.to.trim()?'给 '+data.to.trim():'第四封信',data.letter.trim() || '只放照片',0),
     item('照片 · '+data.photos.length+' 张',data.photos.map(p=>roles[p.role]).join('、') || '使用小镇插画',0),
-    item('玩法',games[data.game][0]+(data.game==='cover'?'《'+data.title+'》':'')+(data.early?' · 数到二抢拍':''),1)
+    item('玩法',games[data.game][0]+(data.game==='cover'?issue(data.title):'')+(data.early?' · 数到二抢拍':''),1)
   );
 }
 async function renderGift(preview) {
   if(!valid()) return;
   const action=preview?$('try'):$('download');
-  action.disabled=true;
+  const label=action.lastChild, oldLabel=label.textContent; label.textContent=preview?'准备中…':'正在打包…'; action.disabled=true;
   alertHere();
   try {
     const app=window.TownGift;
@@ -424,12 +424,12 @@ async function renderGift(preview) {
     if(preview) await app.preview(gift(),draft.scene);
     else await app.download(gift());
   } catch(e){alertHere(e.message || '暂时没能打开贺卡，请重试。')}
-  finally{action.disabled=false}
+  finally{label.textContent=oldLabel;action.disabled=false}
 }
 $('try').onclick=()=>renderGift(true);
 $('download').onclick=()=>renderGift(false);
 
-// 一个原生对话框管理登录、发布确认和作品列表。关闭后回到原按钮。
+// 使用原生对话框管理分享与草稿。
 function modal(title,...nodes) {
   const stamp=++modalVersion;
   $('sheetTitle').textContent=title;
@@ -461,7 +461,7 @@ function guardSwitch() {
 function labelFor(item) {
   const card=item.card||item;
   return (card.to?.trim()?'给 '+card.to.trim():'给你')+
-    (card.game && card.game!=='cover'?' · '+games[card.game][0]:card.title?' · 《'+card.title+'》':' · 圣诞小镇');
+    (card.game && card.game!=='cover'?' · '+games[card.game][0]:card.title?' · '+issue(card.title):' · 圣诞小镇');
 }
 function localRecord(item) {
   const name=labelFor(item);
@@ -476,7 +476,7 @@ function localRecord(item) {
         library();
       } catch { fail('未能清理本机草稿，请再试一次。') }
     },'primary'))),'danger');
-  return group('record',el('p',name),minor(formatDate(item.updated)+(item.id?' · 工作副本':' · 本机草稿')),
+  return group('record',el('p',name),minor(formatDate(item.updated)+' · '+length(item.card.letter)+' 字 · '+item.card.photos.length+' 张照片'),
     group('buttons',button('继续编辑',()=>openDraft(item),'','Pencil'),drop));
 }
 
@@ -487,6 +487,10 @@ const recipes=[
   {"game":"bread","words":["面包","面包店","一人一半","掰开","吐司","烤箱","早餐","可颂","分你","蛋糕","想你","想念","bread","toast","miss you"],"pair":[["好吃","一半"],["热乎","一起"]]}
 ]
 ;
+function issue(value){
+  const title=value.trim();
+  return title.startsWith('《') && title.endsWith('》') ? title : '《'+title+'》';
+}
 async function localPlan({letter,clue,captions}){
   const parts=[[letter,1],[clue,3],...captions.map(s=>[s,2])];
   let game='bread',best=0;
@@ -533,19 +537,21 @@ async function mini(dataURL) {
 }
 async function shareOptions(){
   if(!valid())return;
-  const data=gift(), key=id().slice(0,16);
-  const holder=group('packet'), caption=el('label','链接里放哪张照片？'), select=el('select');
+  const data=gift(), keys=new Map();
+  const holder=group('packet'), caption=el('label',data.photos.length>1?'选一张小图（共 '+data.photos.length+' 张）':'链接里的照片'), select=el('select');
   data.photos.forEach((photo,i)=>select.add(new Option('第 '+(i+1)+' 张 · '+roles[photo.role],i)));
   if(data.letter.trim()) select.add(new Option('仅分享文字和玩法','-1'));
   caption.append(select);
-  if(data.photos.length>1) caption.append(minor('你用了 '+data.photos.length+' 张照片。链接只能选一张，默认第一张。完整照片请用下方 HTML 发送。'));
+  caption.append(minor(data.photos.length>1?'链接默认带第一张小图。要发全部照片，请下载 HTML。':'链接里是小图。想保留清晰度，请下载 HTML。'));
   caption.hidden=!data.photos.length;
-  const info=minor('信文、暗号和所选照片都在链接的 # 后面，不上传到邮局。拿到完整链接的人都能读信、转发。分享后无法撤回。');
+  const info=minor('内容只在本机打包。拿到链接的人都能读信、保存和转发。分享后无法撤回。');
   const offline=button('下载完整离线 HTML',()=>{close();$('download').click()},'outline wide','Download');
-  const stamp=modal('把贺卡寄出去',info,caption,holder,offline);
+  const stamp=modal('分享贺卡',info,caption,holder,offline);
   let seq=0;
   async function create(){
     const turn=++seq;
+    if(!keys.has(select.value)) keys.set(select.value,id().slice(0,16));
+    const key=keys.get(select.value);
     const active=()=>stamp===modalVersion && turn===seq && dialog.open;
     holder.replaceChildren(minor('正在本机打包…'));
     try {
@@ -568,14 +574,14 @@ async function shareOptions(){
       if(p){
         const thumb=image(share.photos[0].src,'链接中实际包含的缩略图');
         thumb.className='compactPhoto';
-        holder.append(thumb,minor('链接仅含上面这张缩略图。下载 HTML 可保留全部已使用的照片。'));
+        holder.append(thumb);
       }
       if(!p && data.photos.length) holder.append(el('p','已选择纯文字链接。照片和图注不会随此链接发送。','notice'));
       const long=link.length>2000;
-      const size=el('p','链接共 '+link.length.toLocaleString('zh-CN')+' 个字符。'+
-        (long?'部分聊天软件会截断长链接。请先试开，或改发下方的 HTML 文件。':'复制时请保留 # 后的全部内容。'),long?'notice linkInfo':'linkInfo');
+      const size=el('p','链接 '+link.length.toLocaleString('zh-CN')+' 字符。'+
+        (long?'聊天软件可能截断，建议先试开，或改发 HTML。':'复制时请保留 # 后的全部内容。'),long?'notice linkInfo':'linkInfo');
       const box=el('textarea');
-      box.readOnly=true;box.value=link;box.rows=2;
+      box.readOnly=true;box.value=link;box.rows=1;
       box.setAttribute('aria-label','完整分享链接');
       box.onfocus=()=>box.select();
       const copy=button('复制链接',async()=>{

@@ -4,10 +4,19 @@
   window.addEventListener('hashchange',()=>location.reload());
   (async()=>{
     try {
+      const online=/^#c\/([a-f0-9]{64})$/.exec(location.hash);
+      if(online){
+        if(typeof window.TownOnlineReceive!=='function') {
+          root.textContent='这个入口尚未开通账号寄送。请使用寄件人发来的原始网址。';
+          return;
+        }
+        await window.TownOnlineReceive(root,online[1]);
+        return;
+      }
       const data=location.hash==='#demo'
         ? {card:window.TownSample,version:'free-demo'}
         : await FreeCard.decode(location.hash);
-      TownPlay.mount(root,data.card,{version:data.version,isOffline:true,shareUrl:location.href});
+      TownPlay.mount(root,data.card,{version:data.version,isOffline:true,allowEmbeddedPhoto:true,shareUrl:location.href});
     } catch(e) {
       const notice=document.createElement('div');
       notice.className='tp-notice';
