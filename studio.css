@@ -274,6 +274,8 @@ body:has(#sheet[open]){overflow:hidden}
 #body .linkInfo{padding-block:8px}
 #body textarea[readonly]{min-height:44px;resize:none;white-space:pre}
 #body .linkActions{margin-bottom:4px}
+#body p{overflow-wrap:anywhere}
+#sheet #body .qr{width:min(100%,220px,32dvh);image-rendering:pixelated}
 @media(max-height:700px){
   #body>*+*,#body .packet>*+*{margin-top:8px}
   #body .linkInfo{font-size:13px;padding:7px 9px}

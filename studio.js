@@ -476,7 +476,7 @@ function localRecord(item) {
         library();
       } catch { fail('未能清理本机草稿，请再试一次。') }
     },'primary'))),'danger');
-  return group('record',el('p',name),minor(formatDate(item.updated)+' · '+length(item.card.letter)+' 字 · '+item.card.photos.length+' 张照片'),
+  return group('record',el('p',name),minor(formatDate(item.updated)+' · '+length(item.card.letter)+' 字 · '+item.card.photos.length+' 张照片'+(item.id?' · 工作副本':'')),
     group('buttons',button('继续编辑',()=>openDraft(item),'','Pencil'),drop));
 }
 
@@ -606,7 +606,8 @@ async function init(){
   try {
     db=await database();
     const drafts=await store('readonly',s=>s.getAll());
-    for(const item of drafts)cache.set(item.key,item);
+    // 同一路径曾经部署过账号版时，不读取带账号归属的工作副本。
+    for(const item of drafts)if(!item.owner)cache.set(item.key,item);
     const item=cache.get(current);
     if(!fresh && item && !draft.updated && !dialog.open && !processing)openDraft(item);
     if(fresh)lastKey(draft.key);
