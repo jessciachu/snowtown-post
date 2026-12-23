@@ -1,0 +1,298 @@
+.tp-page{margin:0;background:#06152d;color:#fff3d8}
+.tp-notice{min-height:96vh;padding:0 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:18px/1.7 "Songti SC",serif}
+.tp-notice h1{font-size:25px}
+.tp-notice button{min-height:44px;padding:10px 22px;border-radius:30px;border:1px solid #ffe1a7;background:#7d2a28;color:#fff}
+.town-play{position:relative;isolation:isolate;width:100%;min-height:100vh;min-height:100svh;min-width:0;color:#fff4db;background:#0a223e var(--tp-night) center bottom/cover no-repeat;text-align:center;font:16px/1.55 "Songti SC",STSong,"Noto Serif CJK SC",serif;overflow:clip;overflow-wrap:anywhere;container-type:inline-size;-webkit-font-smoothing:antialiased}
+.town-play,.town-play *{box-sizing:border-box}
+.town-play [hidden]{display:none!important}
+.town-play button,.town-play a{min-height:44px;min-width:44px;margin:0;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:5px;text-align:center;cursor:pointer;border:0;background:none;color:inherit;text-decoration:none;font:500 15px/1.45 system-ui,sans-serif;touch-action:manipulation;letter-spacing:.035em;-webkit-tap-highlight-color:transparent}
+.town-play button:hover,.town-play a:hover{filter:brightness(1.11)}
+.town-play button:active{scale:.98}
+.town-play button:disabled{cursor:default}
+.town-play :is(button,a,input,select):focus-visible{outline:3px solid #d08e33;outline-offset:3px}
+.town-play :is(h1,h2,h3,p,figure){padding:0;margin:0;font-family:inherit}
+.town-play :is(h1,h2,h3){letter-spacing:.05em;line-height:1.35;outline:none}
+.town-play img{max-width:100%;height:auto;display:block}
+.town-play h2{font-size:clamp(22px,5.5cqw,30px)}
+.town-play button.tp-main,.town-play button.tp-shop{font-size:16px;background:linear-gradient(#bb3d31,#8c2027);box-shadow:inset 0 0 0 3px #922925,inset 0 0 0 4px #ffdb8a8c,0 4px 9px #200e0628;color:#fff2cc;border:1px solid #ffde8c;border-radius:32px;min-height:52px;padding:10px 26px;font-weight:600}
+.town-play button.tp-quiet,.town-play .tp-links a{padding:9px 12px;font-size:14px;text-decoration:underline;text-underline-offset:.26em;text-decoration-color:currentColor}
+.tp-top{position:absolute;z-index:6;top:max(12px,env(safe-area-inset-top));left:50%;translate:-50%;display:flex;width:min(100%,1120px);align-items:center;justify-content:space-between;padding:0 clamp(16px,4cqw,44px);color:#ffe4ac;letter-spacing:.16em;text-shadow:0 2px 7px #04162d;pointer-events:none}
+.tp-brand{font-size:15px;font-weight:600}
+.tp-top [data-sound]{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#061c3280;border:1px solid #efd09578}
+.tp-top svg{stroke:currentColor;stroke-width:1.65;stroke-linecap:round;fill:none;width:22px}
+.tp-top [aria-pressed=true] .tp-slash{display:none}
+.tp-lamps{position:absolute;display:flex;left:50%;top:50%;translate:-50% -50%;gap:9px}
+.tp-lamps i{position:relative;width:14px;height:18px;display:block;border-radius:9px 9px 2px 2px;border:1.5px solid #ffd391aa;background:#06172d;box-shadow:0 2px 4px #02132a}
+.tp-lamps i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 44%,#b68149 45% 55%,transparent 56%),linear-gradient(transparent 43%,#b68149 44% 52%,transparent 53%)}
+.tp-lamps i.on{background:#ffe696;border-color:#fff3b2;box-shadow:0 0 14px 3px #ffb543a6}
+.tp-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100svh;padding:max(73px,calc(env(safe-area-inset-top) + 60px)) 16px max(25px,env(safe-area-inset-bottom))}
+.tp-stage>*{animation:tp-arrive .46s ease-out both}
+.tp-intro,.tp-desk,.tp-finish,.tp-game,.tp-letter{display:flex;flex-direction:column;align-items:center;width:100%;gap:12px}
+.tp-intro{gap:clamp(12px,2.9vh,32px);text-shadow:0 3px 20px #001228}
+.tp-script{display:flex;align-items:center;justify-content:center;gap:12px;font:italic clamp(23px,6cqw,42px)/1.28 "Snell Roundhand","Apple Chancery",Georgia,serif;color:#f3c57d;white-space:nowrap}
+.tp-script:before,.tp-script:after{content:"";height:1px;width:clamp(16px,5cqw,64px);background:linear-gradient(90deg,transparent,#e1ae62)}
+.tp-script:after{transform:rotate(180deg)}
+.town-play .tp-intro h1{font-size:clamp(30px,min(8.8cqw,6vh),62px);font-weight:650;letter-spacing:.12em}
+.town-play .tp-envelope{position:relative;display:block;width:min(100%,74vh,690px);animation:tp-float 5s ease-in-out infinite;filter:drop-shadow(0 14px 15px #06142875);container-type:inline-size}
+.tp-envelope img{width:100%}
+.tp-envelope span{position:absolute;left:50%;top:56.4%;translate:-50% -50%;white-space:nowrap;width:69%;text-overflow:ellipsis;overflow:hidden;font:700 4.6cqw/1.5 "Songti SC",serif;color:#63301c;text-shadow:0 1px #fff7cf}
+.tp-envelope:after{content:"";position:absolute;top:66%;left:43.4%;width:12.9%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 23px 6px #ffcf6d88;animation:tp-star 2.7s infinite}
+.town-play[data-scene=town],.town-play[data-scene=fourth]{background:linear-gradient(#0a233c 52%,#0a233cbb 76%,#0a233c59),#0a233c var(--tp-night) center bottom/cover no-repeat}
+.town-play:is([data-scene=town],[data-scene=fourth]) .tp-stage{justify-content:flex-start;padding-top:0}
+.tp-street{position:relative;margin-inline:-16px;width:100cqw;height:clamp(310px,58svh,810px);background:linear-gradient(#06172f85,transparent 24%,transparent 84%,#0a233c),var(--tp-street) center center / cover no-repeat}
+.tp-postman{position:absolute;bottom:7%;left:50%;width:clamp(72px,15svh,135px);translate:-50%}
+.tp-postman:before{content:"";position:absolute;inset:88% 0 -7%;background:radial-gradient(ellipse,#3c2a4794,transparent 70%)}
+.tp-postman .bunny{position:relative;width:100%;filter:drop-shadow(0 4px 3px #30213152)}
+.tp-desk{position:relative;max-width:600px;gap:15px;padding-top:16px}
+.tp-desk h2,.tp-finish h2{color:#fff2cb;text-shadow:0 1px 6px #000e23}
+.town-play .tp-clue{white-space:pre-wrap;color:#ffdb93;font-size:clamp(17px,4.4cqw,20px);letter-spacing:.04em;line-height:1.75}
+.tp-tags,.tp-shops,.tp-controls,.tp-links,.tp-choices{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.tp-tags span{font-size:14px;color:#efd598}
+.town-play button.tp-shop{padding:10px 14px;font:600 16px "Songti SC",serif}
+.town-play .tp-seal{position:relative;isolation:isolate;width:min(100%,325px);aspect-ratio:2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(33deg,#ffedca 48%,#c5a274 49%,#f2deb8 50%);border:4px solid #fff0c7;box-shadow:0 8px 25px #010c28a6;transform:rotate(-3deg);color:#733225;padding:11px 0;font:650 16px/1.35 "Songti SC",serif}
+.tp-seal:before{content:"";position:absolute;inset:0;z-index:-1;background:#ffeccb;clip-path:polygon(0 0,100% 0,50% 65%)}
+.tp-seal svg{position:absolute;width:22%;left:50%;top:49%;translate:-50% -50%;filter:drop-shadow(0 3px 2px #65251877)}
+.tp-paper{width:min(100%,472px);padding:27px clamp(15px,4cqw,34px) 18px;background:radial-gradient(ellipse at 68% 20%,#fffcec,#faebce 73%,#f2d6a8);border-radius:4px;color:#542c20;box-shadow:0 14px 50px #02051999,inset 0 0 0 5px #fff0d3,inset 0 0 0 6px #b58647a6,inset 0 0 0 9px #ffedc4,inset 0 0 0 10px #d6aa6d91}
+.tp-paper :is(.tp-kicker,.tp-script){color:#9a522c;font-size:18px;letter-spacing:.16em}
+.tp-paper .tp-clue{color:#8a3926}
+.tp-paper .tp-hint{font:15px/1.55 system-ui,sans-serif;color:#733828;min-height:24px}
+.tp-paper .tp-result{width:100%;display:grid;justify-items:center;gap:14px}
+.town-play .tp-toy{position:relative;width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.tp-toy .art{display:none;width:100%;height:auto}
+.tp-toy.bread #bread,.tp-toy.scarf #wool,.tp-toy.tracks #star{display:block}
+.tp-toy .half{transform:translateX(calc(-1 * var(--split,0px)));transition:transform .26s cubic-bezier(.2,.68,.33,1.18)}
+.tp-toy .steam,.tp-toy .crackle{opacity:0}
+.tp-toy.tp-solved .half{transform:translateX(-31px)}
+.tp-toy.tp-solved .steam,.tp-toy.tp-solved .crackle{opacity:.78}
+.tp-toy #ball{transform-origin:248px 139px}
+.tp-toy :is(#fringe,#lens,#ball,.tracks,.stitch){transition:transform .24s,opacity .31s}
+.tp-toy.tp-holding :is(.half,#lens){transition:none}
+.tp-token{position:absolute;width:22%;top:30%;left:39%;animation:tp-arrive .6s}
+.tp-token svg{width:100%;filter:drop-shadow(0 3px 3px #452b1f66)}
+.tp-gallery{width:100%;display:flex;flex-direction:column;gap:14px;align-items:center}
+.tp-gallery figure{width:100%}
+.tp-gallery figcaption{font-size:15px;margin-top:5px;white-space:pre-wrap}
+.town-play button.tp-photo{width:100%;background:#fff8e4;box-shadow:0 3px 8px #8a3d2329;padding:7px;min-height:70px}
+.tp-photo img{object-fit:contain;max-height:43vh}
+.tp-letter{max-width:570px;gap:18px}
+.tp-original,.tp-sign{width:100%;white-space:pre-wrap;font-size:clamp(17px,4.4cqw,20px);text-align:start;line-height:1.95}
+.tp-sign{text-align:right}
+.tp-road{width:100%;border-radius:2px}
+.tp-mag{width:100%;max-width:338px;background:linear-gradient(#16395566,#073043ee),var(--tp-street) center/cover;border:6px solid #fff9ed;outline:1px solid #bd8244;color:#fff0c1;box-shadow:0 5px 14px #591e1b42;padding:10px;container-type:inline-size}
+.tp-mag>b{display:block;font-size:clamp(24px,10cqw,42px);line-height:1.22;letter-spacing:.14em;color:#ffdd9b}
+.tp-mag>span{font-size:14px}
+.tp-pair{display:flex;gap:3%;align-items:center;padding-block:8px}
+.tp-pair>div{width:48.5%;position:relative}
+.tp-pair img{width:100%;height:41cqw;object-fit:contain}
+.tp-pin{position:absolute;width:44%;right:0;bottom:-7%;rotate:-8deg}
+.tp-face{position:relative;display:block}
+.tp-pair svg{width:100%;display:block}
+.tp-prop{position:absolute;inset:34% 8% auto;rotate:-6deg}
+.tp-pos2{inset:12% 24% auto;rotate:9deg}
+.tp-pos3{inset:72% 12% auto}
+.tp-choices button{flex:1;min-height:64px;font-size:13px;flex-direction:column;border-radius:8px;border:1px solid #ad743a77;background:#fffbec;padding:6px 2px;color:#643129}
+.tp-choices [aria-pressed=true]{border-color:#a02324;box-shadow:inset 0 0 0 2px #b54227;background:#fff3ca}
+.tp-choices svg{width:46px;display:block}
+.town-play .tp-controls .tp-lit{box-shadow:0 0 0 5px #f3b83c,0 0 26px #ffaf06}
+.tp-click{animation:tp-press .4s}
+.town-play[data-scene=tree] .tp-stage{justify-content:flex-start;padding-top:0;background:#071931ab}
+.tp-tree{width:100cqw;margin-inline:-16px;position:relative;height:clamp(380px,76svh,1050px);overflow:hidden}
+.tp-tree-art{position:absolute;height:100%;aspect-ratio:1;left:50%;translate:-50%;top:0}
+.tp-tree-art>img{width:100%;mask-image:linear-gradient(transparent,#000 6% 95%,transparent),linear-gradient(90deg,transparent,#000 13% 87%,transparent);mask-composite:intersect}
+.tp-tree-lights i,.tp-flakes i{position:absolute;border-radius:50%;width:6px;height:6px;background:#fff5c5;box-shadow:0 0 6px 3px #ffb331,0 0 25px 7px #ff9624;animation:tp-star 2s ease-in-out infinite;animation-delay:calc(var(--n)*-.73s)}
+.tp-tree-lights i:first-child{width:18px;height:18px;translate:-50% -50%}
+.town-play .tp-star,.town-play .tp-hung{position:absolute;translate:-50% -50%;min-width:56px;min-height:56px;touch-action:manipulation}
+.town-play .tp-star{left:50%;top:9%;width:11%;aspect-ratio:1}
+.town-play .tp-hung{width:12%;top:49%;left:50%;transform-origin:50% 0;animation:tp-sway 4.2s ease-in-out infinite alternate;filter:drop-shadow(0 6px 7px #160904b3)}
+.town-play .tp-hung:before{content:"";position:absolute;left:50%;bottom:99%;width:1px;height:16%;background:#ffdf75}
+.town-play .tp-hung svg{width:100%}
+.town-play .tp-hung.tp-postcard{width:23%;min-width:106px;top:46%}
+.town-play .tp-hung .tp-mag{border-width:3px;padding:4px;max-height:225px}
+.tp-mini .tp-pair{padding-block:0}
+.tp-mini>b{font:700 15cqw/1.2 "Songti SC",serif;max-height:2.4em;overflow:hidden}
+.tp-mini>span{font-size:8cqw;letter-spacing:0}
+.town-play .tp-c1{top:60%;left:37%;animation-delay:-2s}
+.town-play .tp-c2{top:35%;left:60%;animation-delay:-3s}
+.tp-finish{gap:6px;padding-top:5px}
+.town-play .tp-finish h2{font-size:clamp(18px,4cqw,24px);margin-bottom:6px}
+.town-play .tp-links{gap:0;color:#ffdfa1}
+.tp-status:not(:empty){position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));translate:-50%;width:max-content;max-width:90%;padding:12px 22px;background:#09233af5;border-radius:8px;color:#fff1cb;font:15px/1.5 system-ui;z-index:8;pointer-events:none}
+.tp-dialog{width:min(440px,calc(100vw - 32px));max-height:90vh;max-height:90dvh;overflow:auto;border:1px solid #b89460;border-radius:10px;background:#0b2237;color:#fff0d1;padding:12px 18px 19px;text-align:center;margin:auto;font:15px/1.5 system-ui}
+.tp-dialog::backdrop{background:#020c19bf;backdrop-filter:blur(5px)}
+.tp-dialog header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tp-dialog strong{font-size:18px}
+.tp-dialog label{min-height:44px;display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+.tp-dialog input[type=checkbox]{width:21px;height:21px}
+.tp-dialog select,.tp-dialog input[readonly]{font-size:16px;min-height:44px;padding:6px;border-radius:6px;max-width:100%}
+.tp-dialog input[readonly]{width:100%}
+.tp-dialog p{font-size:14px;padding-block:3px 10px}
+.tp-dialog img.tp-print{margin:auto;width:min(100%,36dvh)}
+.tp-dialog img.tp-full{object-fit:contain;max-height:68dvh;margin:auto}
+.tp-flakes{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.tp-flakes i{width:3px;height:3px;top:-5px;box-shadow:0 0 2px #fffc;animation:tp-snow linear infinite}
+.tp-flakes i:nth-child(even){width:2px;height:2px}
+.town-play:is([data-scene=game],[data-scene=letter]) .tp-flakes{display:none}
+.tp-lifting .tp-lamps i{animation:tp-lamp .4s calc(var(--n)*.4s) both}
+.tp-lifting .tp-tree{animation:tp-rise 1.6s both}
+.tp-lifting .tp-tree:after{content:"";position:absolute;inset:0;background:var(--tp-street) center/cover no-repeat;pointer-events:none;animation:tp-fold 1.48s cubic-bezier(.3,.1,.25,1) both}
+.tp-lifting .tp-finish{animation-delay:1.15s}
+.tp-wish .tp-tree-lights i{animation:tp-lamp 1.3s}
+@keyframes tp-arrive{from{opacity:0;transform:translateY(9px)}}
+@keyframes tp-float{50%{transform:translateY(-5px)}}
+@keyframes tp-star{50%{opacity:.4}}
+@keyframes tp-snow{to{transform:translate(-26px,107vh)}}
+@keyframes tp-press{45%{filter:brightness(1.45);scale:.97;rotate:-2deg}}
+@keyframes tp-sway{0%{rotate:-4deg}100%{rotate:4deg}}
+@keyframes tp-lamp{0%{opacity:.18}70%{filter:brightness(2);scale:1.45}}
+@keyframes tp-rise{0%{opacity:0;transform:perspective(700px) rotateX(46deg) scale(.76);transform-origin:bottom;filter:brightness(.2)}60%{opacity:1}100%{filter:none;transform-origin:bottom}}
+@keyframes tp-fold{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}50%{opacity:.88;clip-path:polygon(49% 9%,51% 9%,92% 83%,8% 83%)}100%{opacity:0;clip-path:polygon(50% 9%,50% 9%,60% 33%,40% 33%);filter:brightness(1.24)}}
+@container (max-width:560px){
+ .tp-street{background-size:100% 100%,134% auto;background-position:center,center 68%;background-color:#09223d;mask-image:linear-gradient(transparent,#000 14% 90%,transparent);height:clamp(286px,98cqw,490px);margin-top:43px}
+ .tp-postman{width:clamp(64px,19cqw,108px);bottom:9%}
+ .tp-desk{gap:13px;padding-top:8px}
+ .tp-paper{padding-inline:16px}
+ .tp-game{gap:11px}
+ .town-play button.tp-shop{font-size:14px;padding-inline:12px}
+ .town-play .tp-links :is(a,button){padding-inline:7px;font-size:13px}
+ .tp-choices{gap:4px}
+ .tp-tree{height:min(76svh,180cqw);min-height:380px}
+ .tp-tree-art{height:97%;top:3%}
+ .tp-brand{font-size:13px;letter-spacing:.06em}
+ .tp-lamps{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .town-play *,.town-play *:before,.town-play *:after{animation:none!important;transition:none!important}
+ .tp-flakes{display:none}
+}
+.town-play .tp-plaything{width:clamp(56px,9.2vh,88px);aspect-ratio:1;position:absolute;left:calc(50% + clamp(40px,9vh,92px));bottom:12%;filter:drop-shadow(0 5px 6px #20132d66);touch-action:none;cursor:grab;transform-origin:50% 100%;animation:tp-sway 3.8s ease-in-out infinite alternate}
+.town-play .tp-plaything:active{cursor:grabbing}
+.tp-plaything>svg{width:100%;pointer-events:none}
+.town-play .tp-thing-cover{width:clamp(108px,18vh,172px);bottom:18%;left:calc(50% - 2vh);transform:rotate(13deg)}
+.tp-street .tp-postman{z-index:1;pointer-events:none}
+.town-play .tp-thing-seek{bottom:3%;rotate:-14deg;width:clamp(80px,16cqw,132px)}
+.tp-desk{flex:1;justify-content:center;padding-bottom:clamp(0px,8vh,75px)}
+.town-play[data-scene=fourth] .tp-desk{padding-bottom:0}
+@container(max-width:560px){
+ .town-play .tp-thing-cover{width:clamp(100px,29cqw,145px);left:45%;bottom:18%}
+ .town-play .tp-thing-seek{left:61%;bottom:5%}
+ .tp-plaything:not(.tp-thing-cover):not(.tp-thing-seek){left:62%;width:clamp(56px,15cqw,76px)}
+}
+@container(min-width:1000px){
+ .tp-street{height:max(57svh,min(53cqw,72svh));background-position:center 63%}
+}
+
+/* The parent moves and mirrors the messenger. All pivots are in SVG units. */
+.town-play svg.bunny { display: block; overflow: visible; pointer-events: none; }
+.town-play .bunny g { transform-box: view-box; }
+.town-play .bunny .postbun-breath { transform-origin: 63px 137px; }
+.town-play .bunny .postbun-head { transform-origin: 64px 96px; }
+.town-play .bunny .postbun-eyes { transform-origin: 68px 69px; }
+.town-play .bunny .postbun-nose { transform-origin: 69px 78px; }
+.town-play .bunny .postbun-ear-l { transform-origin: 44px 39px; }
+.town-play .bunny .postbun-ear-r { transform-origin: 78px 34px; }
+.town-play .bunny .postbun-tail-long,
+.town-play .bunny .postbun-tail-short { transform-origin: 41px 100px; }
+.town-play .bunny .postbun-bag { transform-origin: 40px 124px; }
+.town-play .bunny .postbun-boot-l { transform-origin: 53px 131px; }
+.town-play .bunny .postbun-boot-r { transform-origin: 77px 131px; }
+.town-play .bunny .postbun-arm { transform-origin: 83px 108px; }
+.town-play .bunny .postbun-letter { transform-origin: 97px 117px; }
+.town-play .bunny .postbun-gleam { transform-origin: 62px 64px; }
+.town-play 
+.town-play .delivering .bunny .postbun-arm { transform: rotate(-62deg); }
+.town-play .delivering .bunny .postbun-letter,
+.town-play .happy .bunny .postbun-gleam { opacity: 1; }
+.town-play .happy .bunny .postbun-ear-l { transform: rotate(-10deg); }
+.town-play .happy .bunny .postbun-ear-r { transform: rotate(11deg); }
+.town-play .tipping .bunny .postbun-bag { transform: translate(-14px,-8px) rotate(162deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+.town-play   .bunny .postbun-breath { animation: postbun-breathe 2.85s ease-in-out infinite; }
+.town-play   .bunny .postbun-eyes { animation: postbun-blink 5.8s linear -1.6s infinite; }
+.town-play   .bunny .postbun-ear-l { animation: postbun-twitch 5.1s ease-in-out -3.4s infinite; }
+.town-play   .bunny .postbun-ear-r { animation: postbun-listen 6.1s ease-in-out -1.3s infinite; }
+.town-play   .bunny .postbun-tail-short { animation: postbun-wind 2.3s ease-in-out -.52s infinite; }
+.town-play   .bunny .postbun-tail-long { animation: postbun-wind 2.9s ease-in-out infinite; }
+.town-play   .bunny .postbun-arm { transition: transform .32s cubic-bezier(.2,.75,.31,1.16); }
+.town-play   .bunny .postbun-letter { opacity: 0; transform: scale(.32); transition: opacity .12s, transform .2s; }
+.town-play   .delivering .bunny .postbun-letter { transform: scale(1); transition: opacity .14s .07s, transform .3s .04s; }
+.town-play   .delivering .bunny .postbun-head { animation: postbun-nod .72s ease-in-out; }
+.town-play   .hopping .bunny .postbun-breath { animation: postbun-spring var(--bunny-hop, 420ms) ease-in-out infinite; }
+.town-play   .hopping .bunny .postbun-boot-l { animation: postbun-kick-l var(--bunny-hop, 420ms) ease-in-out infinite; }
+.town-play   .hopping .bunny .postbun-boot-r { animation: postbun-kick-r var(--bunny-hop, 420ms) ease-in-out infinite; }
+.town-play   .hopping .bunny .postbun-bag { animation: postbun-swing var(--bunny-hop, 420ms) ease-in-out infinite; }
+.town-play   .hopping .bunny .postbun-tail-long { animation: postbun-stream var(--bunny-hop, 420ms) ease-in-out infinite; }
+.town-play   .happy .bunny .postbun-ear-l { animation: postbun-cheer-l .9s ease-out; }
+.town-play   .happy .bunny .postbun-ear-r { animation: postbun-cheer-r .95s ease-out; }
+.town-play   .happy .bunny .postbun-gleam { animation: postbun-sparkle 1.55s ease-in-out infinite; }
+.town-play   .sniffing .bunny .postbun-nose { animation: postbun-sniff .55s ease-in-out; }
+.town-play   .bunny .postbun-bag { transition: transform .45s ease-in-out; }
+.town-play   .tipping .bunny .postbun-bag { transition: transform .68s cubic-bezier(.27,.06,.31,1.13); }
+}
+
+@keyframes postbun-breathe {
+  50% { transform: scale(.997, 1.011); }
+}
+@keyframes postbun-blink {
+  0%, 24%, 27.4%, 73%, 76.4%, 100% { transform: scaleY(1); }
+  25.5%, 25.9%, 74.5%, 74.9% { transform: scaleY(.075); }
+}
+@keyframes postbun-twitch {
+  0%, 68%, 86%, 100% { transform: rotate(0deg); }
+  72% { transform: rotate(-12deg); }
+  77% { transform: rotate(3deg); }
+  80% { transform: rotate(-4deg); }
+}
+@keyframes postbun-listen {
+  0%, 48%, 66%, 100% { transform: rotate(0deg); }
+  54% { transform: rotate(10deg); }
+  59% { transform: rotate(-3deg); }
+}
+@keyframes postbun-wind {
+  0%, 100% { transform: rotate(-3deg); }
+  47% { transform: rotate(6deg); }
+}
+@keyframes postbun-nod {
+  38% { transform: translateY(2px) rotate(5deg); }
+  74% { transform: rotate(-1deg); }
+}
+@keyframes postbun-spring {
+  0%, 100% { transform: scale(1.04,.96); }
+  40% { transform: scale(.99,1.012) rotate(2deg); }
+  75% { transform: rotate(1deg); }
+}
+@keyframes postbun-kick-l {
+  48% { transform: translate(-2px,-3px) rotate(24deg); }
+}
+@keyframes postbun-kick-r {
+  41% { transform: translate(1px,-1.6px) rotate(-15deg); }
+}
+@keyframes postbun-swing {
+  60% { transform: translate(-3px,-2px) rotate(13deg); }
+}
+@keyframes postbun-sniff {
+  18%, 67% { transform: translateY(-1px) scale(1.25,1.15); }
+  40%, 87% { transform: translateY(.3px) scale(.92); }
+}
+@keyframes postbun-stream {
+  0%, 100% { transform: rotate(7deg); }
+  50% { transform: rotate(-12deg); }
+}
+@keyframes postbun-cheer-l {
+  0% { transform: rotate(0deg); }
+  21% { transform: rotate(-25deg); }
+  43% { transform: rotate(0deg); }
+  63% { transform: rotate(-18deg); }
+  81% { transform: rotate(-6deg); }
+}
+@keyframes postbun-cheer-r {
+  0%, 9% { transform: rotate(0deg); }
+  30% { transform: rotate(24deg); }
+  50% { transform: rotate(1deg); }
+  70% { transform: rotate(18deg); }
+  85% { transform: rotate(8deg); }
+}
+@keyframes postbun-sparkle {
+  0%, 100% { transform: scale(.95); opacity: .55; }
+  48% { transform: scale(1.04); opacity: 1; }
+}

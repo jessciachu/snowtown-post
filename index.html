@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103e3a">
+  <title>冬日邮局 · 圣诞小镇互动贺卡</title>
+  <meta name="description" content="写一封信，留下一件两个人才懂的小事。把一座能玩的圣诞小镇寄给朋友。">
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="./codec.js"></script>
+  <script defer src="./gift.js"></script>
+  <script defer src="./studio.js"></script>
+</head>
+<body>
+  <!-- Lucide icons
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="i-Mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></symbol>
+    <symbol id="i-Inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></symbol>
+    <symbol id="i-Play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"></polygon></symbol>
+    <symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></symbol>
+    <symbol id="i-ImagePlus" viewBox="0 0 24 24"><path d="M16 5h6"></path><path d="M19 2v6"></path><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"></path><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path><circle cx="9" cy="9" r="2"></circle></symbol>
+    <symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+    <symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+    <symbol id="i-Sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></symbol>
+    <symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></symbol>
+    <symbol id="i-Undo2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol>
+    <symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></symbol>
+    <symbol id="i-Camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></symbol>
+    <symbol id="i-Croissant" viewBox="0 0 24 24"><path d="m4.6 13.11 5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z"></path><path d="m10.5 9.5-1-2.29C9.2 6.48 8.8 6 8 6H4.5C2.79 6 2 6.5 2 8.5a7.71 7.71 0 0 0 2 4.83"></path><path d="M8 6c0-1.55.24-4-2-4-2 0-2.5 2.17-2.5 4"></path><path d="m14.5 13.5 2.29 1c.73.3 1.21.7 1.21 1.5v3.5c0 1.71-.5 2.5-2.5 2.5a7.71 7.71 0 0 1-4.83-2"></path><path d="M18 16c1.55 0 4-.24 4 2 0 2-2.17 2.5-4 2.5"></path></symbol>
+    <symbol id="i-Spool" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></symbol>
+    <symbol id="i-Footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></symbol>
+    <symbol id="i-Store" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path><path d="M2 7h20"></path><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"></path></symbol>
+    <symbol id="i-ArrowUp" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></symbol>
+    <symbol id="i-ArrowDown" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></symbol>
+    <symbol id="i-Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol>
+    <symbol id="i-Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol>
+    <symbol id="i-Pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="brand"><span class="frank"><svg class="icon"><use href="#i-Mail"/></svg></span>冬日邮局<span lang="en">Winter Post</span></div>
+    <nav aria-label="作者中心">
+      <button id="library"><svg class="icon"><use href="#i-Inbox"/></svg>本机草稿</button>
+      <button id="account">新建</button>
+    </nav>
+  </header>
+
+  <main id="workbench">
+    <aside class="picture" aria-label="圣诞小镇样卡">
+      <div class="intro">
+        <div class="english" lang="en">Christmas Town</div>
+        <h1>圣诞小镇</h1>
+        <p>把你的话，藏进一张能玩的贺卡。</p>
+      </div>
+      <div class="postman">
+        <img src="./studio-rabbit.webp" width="1536" height="1024" alt="戴着红围巾的小兔邮差抱着一封盖好火漆的信">
+        <span id="onEnvelope" aria-hidden="true">给你</span>
+      </div>
+      <a id="demo" href="./card.html#demo" target="_blank" rel="noopener"><svg class="icon"><use href="#i-Play"/></svg>先玩一张样卡<svg class="icon small"><use href="#i-ArrowUpRight"/></svg></a>
+    </aside>
+    <div class="station">
+      <article class="paper" id="paper" aria-label="制作互动贺卡">
+        <nav class="steps" aria-label="制作步骤">
+          <button data-step="0" aria-current="step"><span>1</span>写信</button>
+          <button data-step="1"><span>2</span>选玩法</button>
+          <button data-step="2"><span>3</span>预演与寄出</button>
+        </nav>
+        <div id="workCopy" class="notice" hidden></div>
+        <section id="write">
+          <h2 tabindex="-1"><label for="letter">有什么话，<span>TA 一听就知道是你说的？</span></label></h2>
+          <div class="pad">
+            <textarea id="letter" rows="4" placeholder="写一句话，或一整封信……" aria-describedby="remaining"></textarea>
+            <div class="row">
+              <button id="add"><svg class="icon"><use href="#i-ImagePlus"/></svg>加照片</button>
+              <span id="remaining">还可写 5,000 字</span>
+            </div>
+          </div>
+          <input hidden id="file" type="file" accept="image/*" multiple>
+          <div id="photos"></div>
+          <div id="processing" role="status"></div>
+          <div id="failed"></div>
+          <details id="names">
+            <summary>称呼、署名和暗号 <small>选填</small><svg class="icon"><use href="#i-ChevronDown"/></svg></summary>
+            <div class="pair">
+              <label>写给<input id="to" placeholder="对方的称呼"></label>
+              <label>署名<input id="from" placeholder="你的名字"></label>
+            </div>
+            <label>你们的暗号<textarea id="clue" rows="2" placeholder="在拆信前，给 TA 一条线索"></textarea></label>
+          </details>
+          <p class="error" role="alert"></p>
+          <button class="primary wide" id="next">下一步，选玩法<svg class="icon"><use href="#i-ArrowRight"/></svg></button>
+          <p class="footnote">一句话或一张照片就够了。内容只在本机处理。</p>
+        </section>
+
+        <section id="choose" hidden>
+          <h2 tabindex="-1">拆信之前，先玩什么？</h2>
+          <div class="arrange">
+            <button id="plan" class="outline"><svg class="icon"><use href="#i-Sparkles"/></svg><span>帮我挑玩法</span></button>
+            <p>只在本机对照原信、暗号与图注挑选玩法。不会改写原信。</p>
+          </div>
+          <div id="planMessage" role="status"></div>
+          <fieldset id="games">
+            <legend>自己选玩法</legend>
+          </fieldset>
+          <div id="coverSetup" hidden>
+            <div class="pair">
+              <label>封面刊名<input id="title" placeholder="咱俩"></label>
+              <label>我的道具<select id="prop"><option>圆眼镜</option><option>星星眼镜</option><option>蝴蝶结</option><option>红围巾</option></select></label>
+            </div>
+            <label class="check"><input type="checkbox" id="early">数到二就抢拍<span>不选则正常拍照</span></label>
+          </div>
+          <p class="error" role="alert"></p>
+          <div class="actions"><button data-back="0">回去改信</button><button class="primary" id="compose">看看贺卡<svg class="icon"><use href="#i-ArrowRight"/></svg></button></div>
+        </section>
+
+        <section id="review" hidden>
+          <h2 tabindex="-1">替 TA 拆一次信</h2>
+          <div class="preview">
+            <label>从哪一幕开始
+              <select id="scene">
+                <option value="intro">从头开始</option><option value="town">进入小镇</option>
+                <option value="game">动手玩</option><option value="fourth">第四封信</option>
+                <option value="letter">读信</option><option value="tree">抬头看树</option>
+              </select>
+            </label>
+            <button class="outline" id="try"><svg class="icon"><use href="#i-Play"/></svg>预演</button>
+          </div>
+          <div id="recap"></div>
+          <div id="delivery"></div>
+          <p class="error" role="alert"></p>
+          <button id="publish" class="primary wide">生成分享链接</button>
+          <button id="download" class="wide"><svg class="icon"><use href="#i-Download"/></svg>下载离线贺卡（HTML）</button>
+          <p class="footnote">链接可带一张精选小图。下载 HTML 可保留全部已选照片，断网也能玩。</p>
+        </section>
+      </article>
+      <footer class="under">
+        <span id="saved" role="status">草稿只存在此浏览器</span>
+        <button id="undo" disabled><svg class="icon"><use href="#i-Undo2"/></svg>撤销</button>
+      </footer>
+    </div>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="row"><h2 id="sheetTitle"></h2><button aria-label="关闭" id="dismiss"><svg class="icon"><use href="#i-X"/></svg></button></div>
+    <div id="body"></div>
+    <p class="error" id="sheetError" role="alert"></p>
+  </dialog>
+  <noscript>请启用 JavaScript 后打开冬日邮局。</noscript>
+</body>
+</html>
